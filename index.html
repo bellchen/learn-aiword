@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI编程概念工坊 - 40个核心知识点</title>
+  <meta name="description" content="从AI基础概念到提示词工程、Agent开发、工具链与项目管理，全面覆盖AI编程核心知识体系。40个核心知识点系统学习AI编程。">
+  <meta name="keywords" content="AI编程,大语言模型,提示词工程,Agent,MCP,RAG,Copilot,AI开发">
+  <meta property="og:title" content="AI编程概念工坊">
+  <meta property="og:description" content="40个核心知识点，系统掌握AI编程，从入门到实战">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI编程概念工坊">
+  <meta name="twitter:description" content="40个核心知识点，系统掌握AI编程">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FBBF24">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/minimal.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">🤖 AI编程概念工坊</a>
+      <div class="nav-links">
+        <a href="learn.html" class="nav-link">学习</a>
+        <a href="flashcard.html" class="nav-link">闪卡</a>
+        <a href="roots.html" class="nav-link">索引</a>
+        <a href="progress.html" class="nav-link">进度</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="hero-line">40个核心概念</span>
+        <span class="hero-line hero-accent">系统掌握AI编程</span>
+        <span class="hero-line">从入门到实战</span>
+      </h1>
+      <p class="hero-subtitle">从AI基础概念到提示词工程、Agent开发、工具链与项目管理，全面覆盖AI编程核心知识体系</p>
+
+      <div class="hero-demo" id="heroDemo">
+        <div class="demo-card">
+          <div class="demo-word" id="demoWord">-</div>
+          <div class="demo-breakdown">
+            <span class="demo-root" id="demoRoot">-</span>
+          </div>
+          <div class="demo-meaning" id="demoMeaning">-</div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="learn.html" class="btn btn-primary">开始学习第一个知识点 →</a>
+        <a href="flashcard.html" class="btn btn-secondary">闪卡复习</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-value">40</div>
+        <div class="stat-label">核心知识点</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">7</div>
+        <div class="stat-label">主题分类</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">10分钟</div>
+        <div class="stat-label">每日学习</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-tagline">像掌握编程语言一样精通AI编程</div>
+      <p class="footer-description">系统梳理40个AI编程核心概念，涵盖大语言模型、提示词工程、Agentic Coding、MCP工具调用、RAG检索增强等前沿技术，帮助开发者快速掌握AI时代的编程新范式。</p>
+      <div class="footer-links">
+        <a href="learn.html">渐进学习</a>
+        <a href="flashcard.html">闪卡复习</a>
+        <a href="roots.html">知识索引</a>
+        <a href="progress.html">学习进度</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { WordRoots } from './js/wordData.js';
+
+    const examples = WordRoots.slice(0, 5).map(root => {
+      const firstExample = root.examples[0];
+      return {
+        word: root.root,
+        root: root.origin,
+        meaning: firstExample ? firstExample.meaning : root.description.substring(0, 30) + '...'
+      };
+    });
+
+    let currentIndex = 0;
+    const demoWord = document.getElementById('demoWord');
+    const demoRoot = document.getElementById('demoRoot');
+    const demoMeaning = document.getElementById('demoMeaning');
+
+    function updateDemo() {
+      if (!demoWord || !demoRoot || !demoMeaning) return;
+      const example = examples[currentIndex];
+      demoWord.textContent = example.word;
+      demoRoot.textContent = example.root;
+      demoMeaning.textContent = example.meaning;
+      currentIndex = (currentIndex + 1) % examples.length;
+    }
+
+    updateDemo();
+    setInterval(updateDemo, 4000);
+  </script>
+</body>
+</html>
